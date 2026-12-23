@@ -46,6 +46,8 @@ body{display:grid;place-items:center}
 .icon-btn:hover{background:#d3101d55;transform:scale(1.06)}
 .icon-btn:disabled{opacity:.25;cursor:default;transform:none}
 .icon-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tool-group{display:flex;gap:8px}
+#fullscreen[hidden]{display:none}
 #sound[aria-pressed=true]{background:var(--red);box-shadow:0 0 18px var(--red-2)}
 .story-footer{position:absolute;z-index:8;left:0;right:0;bottom:0;padding:0 18px max(12px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;font-size:11px;letter-spacing:.14em;color:#ffffff80;pointer-events:none}
 .footer-kanji{font-family:var(--jp);letter-spacing:.2em}

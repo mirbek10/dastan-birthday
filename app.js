@@ -512,9 +512,39 @@ const sfx = {
 };
 $('#sound').addEventListener('click', e => { e.stopPropagation(); autoStarted = true; setMusic(!musicOn); });
 let autoStarted = false;
-['pointerdown', 'keydown', 'touchstart'].forEach(ev => document.addEventListener(ev, e => {
-  if (autoStarted || e.target.closest?.('#sound')) return;
-  autoStarted = true; setMusic(true);
+
+/* ---------------------------- Полный экран ---------------------------- */
+// Браузеры разрешают полноэкранный режим только после действия пользователя,
+// поэтому он включается при первом касании/клике/нажатии клавиши.
+const root = document.documentElement, fsBtn = $('#fullscreen');
+const FS_ON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+const FS_OFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+const fsSupported = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+const isFullscreen = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+function enterFullscreen() {
+  if (!fsSupported || isFullscreen()) return;
+  try {
+    const r = root.requestFullscreen ? root.requestFullscreen({ navigationUI: 'hide' }) : root.webkitRequestFullscreen();
+    r?.catch?.(() => {});
+    screen.orientation?.lock?.('portrait').catch(() => {});
+  } catch {}
+}
+function exitFullscreen() { (document.exitFullscreen || document.webkitExitFullscreen)?.call(document)?.catch?.(() => {}); }
+function updateFsButton() {
+  const on = isFullscreen();
+  fsBtn.innerHTML = on ? FS_OFF : FS_ON;
+  fsBtn.setAttribute('aria-pressed', String(on));
+  fsBtn.setAttribute('aria-label', on ? 'Выйти из полноэкранного режима' : 'Во весь экран');
+}
+fsBtn.hidden = !fsSupported;
+updateFsButton();
+['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, updateFsButton));
+fsBtn.addEventListener('click', e => { e.stopPropagation(); autoStarted = true; isFullscreen() ? exitFullscreen() : enterFullscreen(); if (!musicOn) setMusic(true); });
+
+// Первое действие пользователя: включаем полный экран и музыку
+['click', 'keydown', 'touchend'].forEach(ev => document.addEventListener(ev, e => {
+  if (autoStarted || e.target.closest?.('#sound,#fullscreen')) return;
+  autoStarted = true; enterFullscreen(); setMusic(true);
 }, { passive: true }));
 
 /* ---------------------------- Частицы (canvas) ---------------------------- */
