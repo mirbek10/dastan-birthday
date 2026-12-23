@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070204">
+<meta name="description" content="С днём рождения, шиноби! Поздравление в стиле Акацуки: шаринган, риннеган и Камуи.">
+<title>С днём рождения, шиноби 🔴</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rubik+Mono+One&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Manrope:wght@400;600;800&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/obito.webp">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"></div>
+<div class="sky-clouds" aria-hidden="true"></div>
+
+<aside class="side side-left" aria-hidden="true">
+  <div class="side-cloud"></div>
+  <p class="side-kanji">暁</p>
+  <p class="side-text">Только для<br>настоящего шиноби.</p>
+  <span class="side-name" id="side-name"></span>
+</aside>
+
+<main class="story" aria-label="Поздравление с днём рождения">
+  <div class="bg" aria-hidden="true"><img id="bg-img" src="assets/obito.webp" alt=""></div>
+  <div class="shade" aria-hidden="true"></div>
+  <div class="eye-watermark" aria-hidden="true"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="crows" aria-hidden="true"></div>
+
+  <header class="story-header">
+    <div class="progress"></div>
+    <div class="toolbar">
+      <button class="icon-btn" id="back" aria-label="Назад"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+      <span id="chapter">Пробуждение</span>
+      <button class="icon-btn" id="sound" aria-label="Включить музыку" aria-pressed="false">♫</button>
+    </div>
+  </header>
+
+  <div id="scene" class="scene" aria-live="polite"></div>
+
+  <div class="warp" aria-hidden="true"><div class="warp-spiral"></div></div>
+  <div class="flash" aria-hidden="true"></div>
+
+  <footer class="story-footer"><span id="page-number">01 / 10</span><span class="footer-kanji">誕生日おめでとう</span></footer>
+</main>
+
+<aside class="side side-right" aria-hidden="true">
+  <p class="side-kanji small">写輪眼</p>
+  <p class="side-text">Свайпай, жми стрелки<br>или тапай по краям</p>
+  <span class="swipe-note">← &nbsp; 輪廻眼 &nbsp; →</span>
+</aside>
+
+<div class="cursor" aria-hidden="true"></div>
+<noscript>Чтобы открыть поздравление, включи JavaScript.</noscript>
+</body>
+</html>
